@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL ITP Simulator - Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #004b87; 
+            --secondary-color: #e9ecef;
+            --accent-color: #f39c12;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-color), #003366);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .welcome-banner h2 { margin-top: 0; font-size: 28px; }
+        .welcome-banner p { font-size: 16px; line-height: 1.6; margin-bottom: 0; opacity: 0.9;}
+
+        /* GRID MENU SECTION */
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+        }
+
+        .card-details {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .card-details li { margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
+        
+        .btn-start {
+            margin-top: auto;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            transition: background 0.2s;
+            display: block;
+        }
+
+        .btn-start:hover { background-color: #003366; }
+
+        /* SCORE CALCULATOR */
+        .calculator-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #ddd;
+        }
+
+        .calculator-section h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { font-weight: bold; font-size: 14px; color: #555;}
+        .input-group input { 
+            padding: 10px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus { border-color: var(--primary-color); }
+
+        .btn-calc {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn-calc:hover { background-color: #219150; }
+
+        #final-score-result {
+            display: none;
+            margin-top: 20px;
+            background: #ecfdf5;
+            border-left: 5px solid #27ae60;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--text-dark);
+            color: white;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            .grid-menu { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 TOEFL ITP Simulator App</h1>
+        <div style="font-size: 14px; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px;">
+            Mode: Offline / Local
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-banner">
+            <h2>Selamat Datang di Simulator Ujian TOEFL ITP</h2>
+            <p>Silakan pilih bagian (Section) ujian yang ingin Anda kerjakan atau kelola. Setelah menyelesaikan ketiga bagian, masukkan estimasi skor Anda di kalkulator bawah untuk mengetahui total skor akhir TOEFL Anda.</p>
+        </div>
+
+        <div class="grid-menu">
+            <div class="card">
+                <div class="card-icon">🎧</div>
+                <h3 class="card-title">Section 1: Listening</h3>
+                <ul class="card-details">
+                    <li>📋 50 Questions</li>
+                    <li>⏱️ 35 Minutes</li>
+                    <li>🔊 Audio Player Included</li>
+                </ul>
+                <a href="section 1.html" class="btn-start">Buka Section 1</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3 class="card-title">Section 2: Structure</h3>
+                <ul class="card-details">
+                    <li>📋 40 Questions</li>
+                    <li>⏱️ 25 Minutes</li>
+                    <li>✨ Interactive Clickable Errors</li>
+                </ul>
+                <a href="section 2.html" class="btn-start">Buka Section 2</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📘</div>
+                <h3 class="card-title">Section 3: Reading</h3>
+                <ul class="card-details">
+                    <li>📋 50 Questions</li>
+                    <li>⏱️ 55 Minutes</li>
+                    <li>📍 Auto Line-Numbering</li>
+                </ul>
+                <a href="section 3.html" class="btn-start">Buka Section 3</a>
+            </div>
+        </div>
+
+        <div class="calculator-section">
+            <h3>🧮 Kalkulator Total Skor TOEFL</h3>
+            <p style="color: #6c757d; font-size: 14px; margin-bottom: 20px;">Masukkan <strong>Estimasi Skor</strong> (Skala 31-68) yang Anda dapatkan di akhir setiap section untuk menghitung nilai akhir Anda.</p>
+            
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Skor Section 1 (Listening)</label>
+                    <input type="number" id="score1" min="31" max="68" placeholder="Contoh: 50">
+                </div>
+                <div class="input-group">
+                    <label>Skor Section 2 (Structure)</label>
+                    <input type="number" id="score2" min="31" max="68" placeholder="Contoh: 54">
+                </div>
+                <div class="input-group">
+                    <label>Skor Section 3 (Reading)</label>
+                    <input type="number" id="score3" min="31" max="67" placeholder="Contoh: 48">
+                </div>
+            </div>
+            
+            <button class="btn-calc" onclick="calculateFinalScore()">Hitung Skor Akhir</button>
+            <div id="final-score-result"></div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 TOEFL ITP Simulator. Built with HTML, CSS, & JS.
+    </footer>
+
+    <script>
+        function calculateFinalScore() {
+            // Ambil input dari user
+            let s1 = parseInt(document.getElementById('score1').value);
+            let s2 = parseInt(document.getElementById('score2').value);
+            let s3 = parseInt(document.getElementById('score3').value);
+
+            // Validasi Input
+            if (isNaN(s1) || isNaN(s2) || isNaN(s3)) {
+                alert("Harap masukkan estimasi skor untuk ketiga section!");
+                return;
+            }
+
+            if (s1 < 31 || s1 > 68 || s2 < 31 || s2 > 68 || s3 < 31 || s3 > 67) {
+                alert("Masukkan angka yang valid! (Skala skor berkisar antara 31 hingga 68).");
+                return;
+            }
+
+            // Rumus perhitungan resmi TOEFL ITP: ((S1 + S2 + S3) * 10) / 3
+            let total = ((s1 + s2 + s3) * 10) / 3;
+            let finalScore = Math.round(total); // Dibulatkan
+
+            // Tampilkan Hasil
+            let resultDiv = document.getElementById('final-score-result');
+            
+            // Kategori Kemampuan
+            let level = "";
+            if(finalScore >= 600) level = "🌟 Advanced / Sangat Baik";
+            else if(finalScore >= 500) level = "👍 High Intermediate / Baik";
+            else if(finalScore >= 400) level = "📈 Low Intermediate / Cukup";
+            else level = "📚 Elementary / Perlu Banyak Belajar";
+
+            resultDiv.innerHTML = `
+                TOTAL SKOR TOEFL ANDA: <span style="font-size:36px; color:#27ae60;">${finalScore}</span>
+                <div style="font-size: 16px; color: #555; margin-top:10px; font-weight:normal;">
+                    Level Anda: <strong>${level}</strong>
+                </div>
+            `;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
